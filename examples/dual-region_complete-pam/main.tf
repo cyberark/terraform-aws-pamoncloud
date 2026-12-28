@@ -16,6 +16,8 @@ locals {
       administrative_access_cidr = "192.168.3.0/24"
     }
   }
+  # Sources allowed to send syslog to PTA (both VPCs by default). Add your SIEM or on-prem CIDRs here.
+  pta_syslog_source_cidrs = [local.regions.main_region.pam_vpc_cidr, local.regions.dr_region.pam_vpc_cidr]
 
   # General locals
   vault_admin_username = "Administrator"
@@ -80,6 +82,7 @@ module "pam_network_main" {
   network_type               = local.regions.main_region.network_type
   users_access_cidr          = local.regions.main_region.users_access_cidr
   administrative_access_cidr = local.regions.main_region.administrative_access_cidr
+  pta_syslog_source_cidrs    = local.pta_syslog_source_cidrs
 }
 
 module "pam_network_dr" {
@@ -91,6 +94,7 @@ module "pam_network_dr" {
   network_type               = local.regions.dr_region.network_type
   users_access_cidr          = local.regions.dr_region.users_access_cidr
   administrative_access_cidr = local.regions.dr_region.administrative_access_cidr
+  pta_syslog_source_cidrs    = local.pta_syslog_source_cidrs
 }
 
 ################################################################################

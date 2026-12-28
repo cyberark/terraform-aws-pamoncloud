@@ -83,6 +83,7 @@ For list objects, you can use `terraform state list` to get all objects within t
 | <a name="input_users_access_cidr"></a> [users\_access\_cidr](#input\_users\_access\_cidr) | Allowed IPv4 address range for users access to CyberArk components. Must be a valid IP CIDR range of the form x.x.x.x/x. | `string` | `null` | yes |
 | <a name="input_administrative_access_cidr"></a> [administrative\_access\_cidr](#input\_administrative\_access\_cidr) | Allowed IPv4 address range for Remote Desktop administrative access to CyberArk instances. Must be a valid IP CIDR range of the form x.x.x.x/x. | `string` | `null` | yes |
 | <a name="input_network_type"></a> [network\_type](#input\_network\_type) | The type of networking to deploy. Valid options: 'privatelink' or 'nat' | `string` | `null` | yes |
+| <a name="input_pta_syslog_source_cidrs"></a> [pta\_syslog\_source\_cidrs](#input\_pta\_syslog\_source\_cidrs) | IPv4 CIDR blocks allowed to send syslog and PTA Windows Agent traffic to PTA (TCP 6514, 7514, 11514; UDP 11514). Defaults to the PAM VPC CIDR. Must not include 0.0.0.0/0. | `list(string)` | `null` | no |
 
 ## Outputs
 

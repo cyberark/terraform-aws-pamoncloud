@@ -33,8 +33,9 @@ locals {
 
   subnet_cidr_map = zipmap(local.private_subnet_names, local.private_subnets)
   cidr_map = {
-    "UsersAccessCIDR"          = var.users_access_cidr
-    "AdministrativeAccessCIDR" = var.administrative_access_cidr
+    "UsersAccessCIDR"          = [var.users_access_cidr]
+    "AdministrativeAccessCIDR" = [var.administrative_access_cidr]
+    "PTASyslogSourceCIDRs"     = var.pta_syslog_source_cidrs != null ? var.pta_syslog_source_cidrs : [var.pam_vpc_cidr]
   }
 }
 
