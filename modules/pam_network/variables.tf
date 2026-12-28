@@ -67,3 +67,21 @@ variable "log_group_arn" {
     error_message = "The value must be a valid CloudWatch log group ARN (e.g. arn:aws:logs:region:123456789012:log-group:my-log-group or with :* suffix)."
   }
 }
+
+variable "pta_syslog_source_cidrs" {
+  description = "IPv4 CIDR blocks allowed to send syslog and PTA Windows Agent traffic to PTA (TCP 6514, 7514, 11514; UDP 11514). Defaults to the PAM VPC CIDR. Must not include 0.0.0.0/0."
+  type        = list(string)
+  default     = null
+  validation {
+    condition     = var.pta_syslog_source_cidrs == null ? true : length(var.pta_syslog_source_cidrs) > 0
+    error_message = "pta_syslog_source_cidrs must contain at least one CIDR block, or be left null to use the PAM VPC CIDR."
+  }
+  validation {
+    condition     = alltrue([for cidr in(var.pta_syslog_source_cidrs == null ? [] : var.pta_syslog_source_cidrs) : can(regex("^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])(\\/([0-9]|[1-2][0-9]|3[0-2]))$", cidr))])
+    error_message = "Each pta_syslog_source_cidrs entry must be a valid IPv4 CIDR range of the form x.x.x.x/x."
+  }
+  validation {
+    condition     = alltrue([for cidr in(var.pta_syslog_source_cidrs == null ? [] : var.pta_syslog_source_cidrs) : cidr != "0.0.0.0/0" && cidr != "::/0"])
+    error_message = "Refusing to open PTA syslog ports to the world: 0.0.0.0/0 is not allowed."
+  }
+}

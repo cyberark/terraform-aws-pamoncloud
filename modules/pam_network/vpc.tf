@@ -37,6 +37,7 @@ locals {
     "AdministrativeAccessCIDR" = [var.administrative_access_cidr]
     "vpnCIDR"                  = [var.vpn_external_vault_cidr]
     "BastionAccessCIDR"        = var.bastion_access_cidr
+    "PTASyslogSourceCIDRs"     = var.pta_syslog_source_cidrs != null ? var.pta_syslog_source_cidrs : [var.pam_vpc_cidr]
   }
 }
 

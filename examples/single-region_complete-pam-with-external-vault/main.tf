@@ -5,6 +5,7 @@ locals {
   network_type               = "nat"
   users_access_cidr          = "192.168.0.0/16"
   administrative_access_cidr = "192.168.1.0/24"
+  pta_syslog_source_cidrs    = [local.pam_vpc_cidr] # Sources allowed to send syslog to PTA. Add your SIEM or on-prem CIDRs here.
 
   # General locals
   common_tags = {
@@ -70,6 +71,7 @@ module "pam_network" {
   network_type               = local.network_type
   users_access_cidr          = local.users_access_cidr
   administrative_access_cidr = local.administrative_access_cidr
+  pta_syslog_source_cidrs    = local.pta_syslog_source_cidrs
   bastion_access_cidr        = var.bastion_access_cidr
   # VPN related vars:
   vpn_customer_gateway_address = var.vpn_customer_gateway_address

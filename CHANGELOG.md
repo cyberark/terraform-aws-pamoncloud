@@ -1,6 +1,15 @@
 # CyberArk PAMonCloud Terraform Package Release Notes
 The PAMonCloud Terraform package includes CyberArk PAM product implementations, delivered as Terraform modules and examples to automate deployment on AWS. This solution provides enhanced flexibility and scalability for deploying core PAM components and associated infrastructure.
 
+## [PAMonCloud Terraform on AWS v15.2] Security update (24.12.2026)
+
+### Changed
+- New `pam_network` input `pta_syslog_source_cidrs` (list of IPv4 CIDRs) for the sources allowed to send syslog and PTA Windows Agent traffic to PTA. Defaults to the PAM VPC CIDR. `0.0.0.0/0` is rejected.
+  - **Upgrade note:** syslog senders outside the PAM VPC (on-prem SIEM over VPN/Direct Connect, other VPCs) must be listed in `pta_syslog_source_cidrs`, or they will be blocked after upgrading.
+
+### Fixed
+- PTA syslog and PTA Windows Agent ingress rules (TCP 6514, 7514, 11514; UDP 11514) are no longer open to 0.0.0.0/0. They default to the PAM VPC CIDR (see `pta_syslog_source_cidrs`). The PTA DHCP ingress rule (UDP 67-68, open to 0.0.0.0/0) is removed; VPC DHCP does not need it.
+
 ## [PAMonCloud Terraform on AWS v15.2] (07.07.2026)
 
 ### Added

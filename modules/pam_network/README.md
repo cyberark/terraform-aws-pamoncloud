@@ -88,6 +88,7 @@ For list objects, you can use `terraform state list` to get all objects within t
 | <a name="input_vpn_customer_gateway_address"></a> [vpn\_customer\_gateway\_address](#input\_vpn\_customer\_gateway\_address) | Public IP address of the remote network. | `string` | `null` | no |
 | <a name="input_vpn_external_vault_cidr"></a> [vpn\_external\_vault\_cidr](#input\_vpn\_external\_vault\_cidr) | IPv4 address range of the remote network hosting the external Vault. | `string` | `null` | no |
 | <a name="input_log_group_arn"></a> [log\_group\_arn](#input\_log\_group\_arn) | ARN of the CloudWatch log group. | `string` | `null` | no |
+| <a name="input_pta_syslog_source_cidrs"></a> [pta\_syslog\_source\_cidrs](#input\_pta\_syslog\_source\_cidrs) | IPv4 CIDR blocks allowed to send syslog and PTA Windows Agent traffic to PTA (TCP 6514, 7514, 11514; UDP 11514). Defaults to the PAM VPC CIDR. Must not include 0.0.0.0/0. | `list(string)` | `null` | no |
 
 ## Outputs
 
